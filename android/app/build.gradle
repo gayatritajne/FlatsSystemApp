@@ -85,12 +85,29 @@ android {
         versionCode 1
         versionName "1.0"
     }
+    // for reducing apk size
+    splits {
+        abi {
+            enable true
+            reset()
+            // Includes only the most common architectures:
+            include "armeabi-v7a", "arm64-v8a" 
+            universalApk false // If you want a single APK for testing (optional)
+        }
+    }
     signingConfigs {
         debug {
             storeFile file('debug.keystore')
             storePassword 'android'
             keyAlias 'androiddebugkey'
             keyPassword 'android'
+        }
+        // added by gt 
+        release {
+            storeFile file('flatsystemapp.keystore')
+            storePassword 'gayatri'
+            keyAlias 'flatsystemapp'
+            keyPassword 'gayatri'
         }
     }
     buildTypes {
@@ -100,9 +117,15 @@ android {
         release {
             // Caution! In production, you need to generate your own keystore file.
             // see https://reactnative.dev/docs/signed-apk-android.
-            signingConfig signingConfigs.debug
-            minifyEnabled enableProguardInReleaseBuilds
-            proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+            // signingConfig signingConfigs.debug
+            // minifyEnabled enableProguardInReleaseBuilds
+            // proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+
+            // added by gt 
+            signingConfig signingConfigs.release
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
     }
 }
@@ -117,3 +140,5 @@ dependencies {
         implementation jscFlavor
     }
 }
+// for firebase 
+apply plugin: 'com.google.gms.google-services'

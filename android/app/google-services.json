@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "621010871446",
+    "project_id": "flatssystemapp",
+    "storage_bucket": "flatssystemapp.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:621010871446:android:aa0b2cb17e1d5aae3c4eb7",
+        "android_client_info": {
+          "package_name": "com.flatsproject"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA7FEannpN1YBR0b9kbpoBxiWFIFgtGkvk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

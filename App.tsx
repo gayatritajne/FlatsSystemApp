@@ -1,45 +1,52 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import * as React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import FlatsScreen from './screens/FlatsScreen';
+import OneBHK from './screens/OneBHK';
+import TwoBHK from './screens/TwoBHK';
+import ThreeBHK from './screens/ThreeBHK';
+import FourBHK from './screens/FourBHK';
+import RoomDetails from './screens/RoomDetails';
+import SummaryScreen from './screens/SummaryScreen';
+import { Text, TouchableOpacity } from 'react-native';
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+const Stack = createNativeStackNavigator();
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
-
+export default function App() {
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
+    <NavigationContainer>
+      <Stack.Navigator>
+        {/* <Stack.Screen name="Flats" component={FlatsScreen} /> */}
+        <Stack.Screen
+          name="Flats"
+          component={FlatsScreen}
+          options={({ navigation }) => ({
+            title: 'Flats',
+            headerRight: () => (
+              <TouchableOpacity
+                onPress={() => navigation.navigate('Summary')}
+                style={{ marginRight: 10 }} 
+              >
+                <Text
+                  style={{
+                    color: '#000',
+                    fontSize: 17,
+                    fontWeight: '600',
+                  }}
+                >
+                  Summary
+                </Text>
+              </TouchableOpacity>
+            ),
+          })}
+        />
+        <Stack.Screen name="1BHK" component={OneBHK} />
+        <Stack.Screen name="2BHK" component={TwoBHK} />
+        <Stack.Screen name="3BHK" component={ThreeBHK} />
+        <Stack.Screen name="4BHK" component={FourBHK} />
+        <Stack.Screen name="RoomDetails" component={RoomDetails} />
+        <Stack.Screen name="Summary" component={SummaryScreen} />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
-
-export default App;
